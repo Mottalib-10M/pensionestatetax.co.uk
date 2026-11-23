@@ -71,7 +71,7 @@
     "lumpSumAllowance": 268275,
     "lsdba": 1073100,
     "taxFreeShare": 0.25,
-    "lumpSumPaidWithinYears": 2,
+    "twoYearRuleRemovedFrom": "2026-10-28",
     "withholdShare": 0.5,
     "withholdMonths": 15,
     "directPaymentMin": 1000,
@@ -271,6 +271,12 @@
       "url": "https://www.gov.uk/tax-on-pension",
       "label": {
         "en": "GOV.UK, Tax when you get a pension"
+      }
+    },
+    "gov_two_year_rule": {
+      "url": "https://www.gov.uk/government/publications/income-tax-removing-the-pensions-tax-two-year-rule/tax-treatment-of-pension-and-lump-sum-death-benefits-under-the-two-year-rule",
+      "label": {
+        "en": "HMRC policy paper, 28 October 2026: removing the pensions tax two-year rule (Finance Bill 2026-27)"
       }
     },
     "gov_inherited_pension": {

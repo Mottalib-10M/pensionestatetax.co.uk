@@ -54,7 +54,7 @@ const SPECS: Record<string, MiniSpec> = {
     title: 'Death before 75: the lump sum and death benefit allowance', cta: 'Full estate with inheritance tax', ctaPage: 'home',
     inputs: [money('pot', 'Lump sums paid to heirs', 900000), money('taken', 'Tax-free cash taken in life', 200000), money('iht', 'Inheritance tax on the pension', 0)],
     run: (v) => { const left = Math.max(0, PN.lsdba - v.taken); const tested = Math.max(0, v.pot - v.iht); const over = Math.max(0, tested - left);
-      return { head: ['Taxable as heirs’ income', m(over)], rows: [['Allowance left', m(left)], ['Lump sums tested, net of IHT', m(tested)], ['Tax free', m(Math.min(tested, left))]], note: `Paid within ${PN.lumpSumPaidWithinYears} years of the provider hearing of the death. Beneficiary drawdown is not tested.` }; },
+      return { head: ['Taxable as heirs’ income', m(over)], rows: [['Allowance left', m(left)], ['Lump sums tested, net of IHT', m(tested)], ['Tax free', m(Math.min(tested, left))]], note: 'No two-year deadline for payments made since 28 October 2026 (HMRC policy paper). Beneficiary drawdown is not tested.' }; },
   },
   excluded: {
     title: 'What counts in the estate and what does not', cta: 'Estimate the estate', ctaPage: 'home',

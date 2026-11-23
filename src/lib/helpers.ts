@@ -32,7 +32,7 @@ export function helpers(strict = false) {
     /** 25 %, 4.99 % (decimals only when needed). */
     pc,
     /** Key dates written from the parameter file: 6 April 2027, 5 April 2031, 18 March 2026. */
-    D: { from: displayDate(P.pensions.inEstateFrom, 'en-GB'), freeze: displayDate(P.iht.frozenUntilDate, 'en-GB'), assent: displayDate(P.pensions.royalAssent, 'en-GB') },
+    D: { from: displayDate(P.pensions.inEstateFrom, 'en-GB'), freeze: displayDate(P.iht.frozenUntilDate, 'en-GB'), assent: displayDate(P.pensions.royalAssent, 'en-GB'), twoYear: displayDate(P.pensions.twoYearRuleRemovedFrom, 'en-GB') },
     /** “1 April 2026” from an ISO date. */
     date: (iso: string) => displayDate(iso, 'en-GB'),
     table,
