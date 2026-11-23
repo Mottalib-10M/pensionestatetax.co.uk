@@ -80,7 +80,7 @@ ${h.table(['Heir', 'Inheritance tax on the share', 'Income tax', 'Keeps from the
 
 <h2>Pensions that stay outside in Scotland too</h2>
 <p>The exclusions in section 150A are UK-wide. A dependants' scheme pension from a defined benefit scheme, a joint life annuity bought with the member's own annuity, and a death in service lump sum from the job the member held at death never enter the estate. A dependants' scheme pension is still taxed as the dependant's income, and for a Scottish taxpayer that means the Scottish bands. The ${h.a('inheritance-tax-on-pensions-after-75', 'page on pensions inherited after 75')} sets out the same calculation with the rates for England, Wales and Northern Ireland.</p>
-<p>The figures here are examples computed with the 2026/27 rates; a pot drawn in later tax years is taxed at the Scottish rates and bands of those years. Whether you are a Scottish taxpayer, and how to time withdrawals from an inherited pot, are questions for a regulated adviser or the executors handling the estate.</p>
+<p>The figures here are examples computed with the 2026/27 rates; a pot drawn in later tax years is taxed at the Scottish rates and bands of those years. The 2027/28 rates and bands are not known yet: the Scottish Government sets them out in its Budget of 3 December 2026, and the Scottish Parliament votes them before April 2027. This page and its calculator switch to them on publication. Whether you are a Scottish taxpayer, and how to time withdrawals from an inherited pot, are questions for a regulated adviser or the executors handling the estate.</p>
 `;
   },
 });
