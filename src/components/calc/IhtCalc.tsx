@@ -97,8 +97,8 @@ export default function IhtCalc(p: Props) {
             <NumberField id={id('age')} label="Age at death" value={age} onChange={setAge} unit="yrs" max={120} help="75 or over: heirs pay income tax on the pension" />
           </div>
           <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 sm:gap-y-0">
-            <SelectField id={id('family')} label="Family situation" value={family} onChange={(v) => setFamily(v as Family)} options={FAMILY} />
-            <Toggle id={id('desc')} label="Home left to children or grandchildren" value={toDesc ? '1' : '0'} onChange={(v) => setToDesc(v === '1')} options={[{ value: '1', label: 'Yes' }, { value: '0', label: 'No' }]} />
+            <SelectField id={id('family')} label="Family situation" value={family} onChange={(v) => setFamily(v as Family)} options={FAMILY} className="sm:col-span-2" />
+            <Toggle id={id('desc')} label="Home left to children or grandchildren" value={toDesc ? '1' : '0'} onChange={(v) => setToDesc(v === '1')} options={[{ value: '1', label: 'Yes' }, { value: '0', label: 'No' }]} className="sm:mt-3" />
           </div>
           <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 sm:gap-y-0">
             <NumberField id={id('heirs')} label="Heirs sharing equally" value={nHeirs} onChange={setNHeirs} max={12} help="Children, or anyone else named" />
