@@ -8,8 +8,8 @@ const I = h.P.iht;
 const lang = 'en';
 ---
 <PageLayout title={`Editorial policy of ${SITE_NAMES[lang]}: law, tests, corrections`} description="Which legislation and HMRC pages Pension Estate Tax uses for inheritance tax and pensions, which sources it refuses, how the engine is tested and how an error is corrected." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <header slot="bandeau" class="pb-4"><h1 class="text-3xl font-bold md:text-4xl">Editorial and corrections policy</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial and corrections policy</h1>
     <p>People read these pages when a parent has died, when they are writing a will, or when they are deciding how to draw a pension they spent forty years building. A rule stated a year late, or a threshold with the wrong end date, can push them into a costly decision. So every rule on the site is tied to the section of the Act or the HMRC page it comes from, and every figure is computed, never typed.</p>
     <h2>Who is responsible</h2><p>{AUTHOR_NAME}, reachable at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>The sources we use</h2>

@@ -15,7 +15,7 @@ export default definePage({
   nav: 'Scottish heirs and pensions',
   card: 'Same inheritance tax as the rest of the UK, Scottish income tax rates on the inherited pot.',
   title: 'Inheritance Tax and a Pension Inherited in Scotland, 2026/27',
-  description: 'Inheritance tax on a pension inherited by a Scottish taxpayer, 2026/27: UK-wide estate rules, then Scottish income tax from 19 % to 48 % on the pot after 75.',
+  description: 'Inheritance tax on a pension inherited by a Scottish taxpayer, 2026/27: UK-wide estate rules, then Scottish income tax from 19% to 48% on the pot after 75.',
   h1: 'Pensions inherited in Scotland: inheritance tax, then Scottish income tax',
   intro: 'Inheritance tax has no Scottish version. Income tax does, and an heir who pays it can lose a larger share of an inherited pension than a brother or sister in England.',
   resume: (h) => {

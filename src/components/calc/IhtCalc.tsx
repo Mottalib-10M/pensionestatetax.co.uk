@@ -109,7 +109,7 @@ export default function IhtCalc(p: Props) {
             <div className="mt-3 grid gap-4">
               <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 sm:gap-y-0">
                 <NumberField id={id('debts')} label="Debts and funeral costs" value={debts} onChange={setDebts} unit="£" max={50_000_000} />
-                <NumberField id={id('charity')} label="Share of the estate to charity" value={charity} onChange={setCharity} unit="%" max={100} decimals={1} help="10 % or more can bring the 36 % rate" />
+                <NumberField id={id('charity')} label="Share of the estate to charity" value={charity} onChange={setCharity} unit="%" max={100} decimals={1} help="10% or more can bring the 36% rate" />
               </div>
               <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 sm:gap-y-0">
                 <NumberField id={id('gifts')} label="Gifts in the last 7 years" value={gifts} onChange={setGifts} unit="£" max={50_000_000} help="After the yearly exemptions" />
@@ -121,7 +121,7 @@ export default function IhtCalc(p: Props) {
               </div>
               {family === 'widowed' && (
                 <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 sm:gap-y-0">
-                  <NumberField id={id('transfer')} label="Late spouse’s bands left unused" value={transfer} onChange={setTransfer} unit="%" max={100} help="100 % if everything went to you" />
+                  <NumberField id={id('transfer')} label="Late spouse’s bands left unused" value={transfer} onChange={setTransfer} unit="%" max={100} help="100% if everything went to you" />
                 </div>
               )}
             </div>
@@ -144,7 +144,7 @@ export default function IhtCalc(p: Props) {
             </tbody>
           </table>
           {pension > 0 && !allToPartner && <p className="mt-2 text-sm text-navy-800">Of each £100 of pension passed on, tax takes <strong className="tabular-nums">{m(ha.pensionTaxRate * 100)}</strong> from April 2027, against <strong className="tabular-nums">{m(hb.pensionTaxRate * 100)}</strong> before.</p>}
-          <p className="mt-2 text-xs text-navy-600">Residence band {m(a.rnrb)}{a.rnrbTaper > 0 ? `, cut by ${m(a.rnrbTaper)} above £2 million` : ''}{a.charityRateApplies ? '; 36 % charity rate applied' : ''}. Estimate only, not advice.</p>
+          <p className="mt-2 text-xs text-navy-600">Residence band {m(a.rnrb)}{a.rnrbTaper > 0 ? `, cut by ${m(a.rnrbTaper)} above £2 million` : ''}{a.charityRateApplies ? '; 36% charity rate applied' : ''}. Estimate only, not advice.</p>
         </div>
       </div>
       <div aria-hidden="true" className="fixed inset-x-0 bottom-0 z-40 border-t border-navy-300 bg-white/95 px-4 py-2 text-sm text-navy-900 shadow-[0_-2px_6px_rgba(0,0,0,0.06)] lg:hidden print:hidden">From April 2027: <strong className="tabular-nums">{m(a.iht + a.giftTax)}</strong> inheritance tax{diff > 0.5 ? <> · <strong className="tabular-nums">+{m(diff)}</strong> because of the pension</> : null}</div>

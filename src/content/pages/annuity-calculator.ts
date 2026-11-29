@@ -38,7 +38,7 @@ export default definePage({
 
 <h2>The same annuity at five levels of other income</h2>
 <p>The table keeps the pot at ${h.m(POT)} and the typed rate at ${h.pc(RATE)}, with the tax-free cash taken first. The rate is an example chosen to show the arithmetic, not a market figure.</p>
-${h.table(['Other income', 'Annuity a year', 'Extra income tax', 'Net a year', 'Net a month'], rows, 'Pot £150,000, example rate 7 % typed by the reader, quarter taken tax free first, 2026/27 rates outside Scotland. Computed by the engine.', ['r', 'r', 'r', 'r', 'r'])}
+${h.table(['Other income', 'Annuity a year', 'Extra income tax', 'Net a year', 'Net a month'], rows, 'Pot £150,000, example rate 7% typed by the reader, quarter taken tax free first, 2026/27 rates outside Scotland. Computed by the engine.', ['r', 'r', 'r', 'r', 'r'])}
 <p>With no other income, part of the annuity is covered by the Personal Allowance of ${h.m(h.P.incomeTax.personalAllowance)}. When other income already uses the allowance, every pound of annuity is taxed at the basic rate or more. Someone receiving a salary as well may see a far smaller net figure than the gross quote suggests.</p>
 
 <h2>Cash first, or the whole pot as income</h2>

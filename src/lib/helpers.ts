@@ -29,7 +29,7 @@ export function helpers(strict = false) {
     /** £2,362.90 (pence kept). */
     m2,
     num: (n: number) => formatNumber(n, 0),
-    /** 25 %, 4.99 % (decimals only when needed). */
+    /** 25%, 4.99% (decimals only when needed). */
     pc,
     /** Key dates written from the parameter file: 6 April 2027, 5 April 2031, 18 March 2026. */
     D: { from: displayDate(P.pensions.inEstateFrom, 'en-GB'), freeze: displayDate(P.iht.frozenUntilDate, 'en-GB'), assent: displayDate(P.pensions.royalAssent, 'en-GB'), twoYear: displayDate(P.pensions.twoYearRuleRemovedFrom, 'en-GB') },

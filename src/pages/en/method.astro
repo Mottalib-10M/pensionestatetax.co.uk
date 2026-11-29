@@ -18,7 +18,7 @@ const scoText = IT.scotland.bands.map((b) => `${pc(b.rate)}${b.upTo ? ` to ${m(b
 const lump = E.lumpSum({ pot: 60000, other: 0 });
 ---
 <PageLayout title="Pension IHT Method 2027: Rules, Formulas, Tests and Limits" description="How inheritance tax is worked out on an estate with its pension from April 2027: residence band taper, charity rate, the heirs' income tax, tests and limits." lang={lang} jsonLd={[articleSchema({ title: 'How the tax is worked out', description: 'Method of Pension Estate Tax', path: route('method', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path: route('method', lang) }])]} breadcrumbs={[{ label: 'Method' }]}>
-  <header class="mb-6"><p class="kicker">Method</p><h1 class="mt-1 text-3xl font-bold text-navy-900 md:text-4xl">How the tax is worked out</h1></header>
+  <header slot="bandeau" class="pb-4"><p class="kicker">Method</p><h1 class="mt-1 text-3xl font-bold text-navy-900 md:text-4xl">How the tax is worked out</h1></header>
   <div class="prose prose-slate max-w-none">
     <p>Every calculator on the site calls one engine, a set of pure functions fed by a single parameter file. No amount is typed into a page: each figure on the site is either a parameter read on an official source or a result of the engine. The file was last checked against its sources on {displayDate(P.retrieved_at, 'en-GB')}. Each estate is computed twice, once as if the death happened before {h.D.from} and once on or after that date; the only difference between the two runs is whether the pension is in the estate.</p>
     <h2>1. The estate</h2>

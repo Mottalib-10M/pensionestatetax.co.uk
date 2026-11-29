@@ -20,7 +20,7 @@ export default definePage({
   nav: 'Pension drawdown tax',
   card: 'Income tax on one withdrawal, the tax-free quarter of an untouched pot and the rate on the next pound.',
   title: 'Pension Drawdown Calculator 2026/27: Tax on a Withdrawal',
-  description: 'Pension drawdown calculator for 2026/27: income tax on a withdrawal, the tax-free quarter of an untouched pot, your marginal rate after it and the 60 % zone.',
+  description: 'Pension drawdown calculator for 2026/27: income tax on a withdrawal, the tax-free quarter of an untouched pot, your marginal rate after it and the 60% zone.',
   h1: 'Pension drawdown calculator: the tax on one withdrawal',
   intro: 'Type the amount you plan to take from pension drawdown this tax year and your other income. The calculator gives the tax, what reaches your account and the rate on the next pound.',
   resume: (h) => {

@@ -6,7 +6,7 @@ import type { EstateInput } from '../../lib/engine/iht';
 const ihtm = (h: Helpers, share: number) => h.E.estate({ home: 0, savings: 750000, pension: 0, status: 'single', homeToDescendants: false, charityShare: share }, 'after');
 /** Case of the page: home to the children, savings and a pension, death from April 2027 before 75. */
 const family = (share: number): EstateInput => ({ home: 400000, savings: 500000, pension: 300000, status: 'single', homeToDescendants: true, charityShare: share, heirs: 2 });
-/** Smallest share of the free estate (0.1 % steps) that earns the reduced rate. */
+/** Smallest share of the free estate (0.1% steps) that earns the reduced rate. */
 const minShare = (h: Helpers, mk: (s: number) => EstateInput) => {
   for (let i = 0; i <= 1000; i++) if (h.E.estate(mk(i / 1000), 'after').charityRateApplies) return i / 1000;
   return 1;
@@ -20,11 +20,11 @@ export default definePage({
   related: ['inheritance-tax-threshold', 'residence-nil-rate-band', 'inheritance-tax-no-children', 'home'],
   sources: ['ihtm45009', 'gov_tech_note', 'fa2026_s69', 'gov_iht'],
   slug: 'inheritance-tax-charity-rate',
-  nav: 'Charity rate of 36 %',
-  card: 'The 10 % baseline test, HMRC’s own example rerun, and a pension nominated to a charity.',
+  nav: 'Charity rate of 36%',
+  card: 'The 10% baseline test, HMRC’s own example rerun, and a pension nominated to a charity.',
   title: 'Inheritance Tax Charity Rate 2026/27: 36% and the 10% Test',
   description: 'Inheritance tax charity rate in 2026/27: how the 10% baseline is worked out, HMRC’s £750,000 example rerun, and what a pension left to charity does from 2027.',
-  h1: 'The inheritance tax charity rate: 36 % when a tenth goes to good causes',
+  h1: 'The inheritance tax charity rate: 36% when a tenth goes to good causes',
   intro: 'A legacy to charity is free of inheritance tax, and a large enough one also lowers the rate on everything else. The size that counts is measured against a figure HMRC calls the baseline.',
   resume: (h) => {
     const I = h.P.iht;
@@ -35,8 +35,8 @@ export default definePage({
     const I = h.P.iht;
     const r = ihtm(h, 50000 / 750000);
     return [
-      { q: 'Is the 10 % for the charity rate measured on the whole estate?', a: `No, it is measured on the baseline amount, which is smaller than the estate because the unused nil-rate band of ${h.m(I.nrb)} comes off first. In HMRC's example the estate is ${h.m(750000)} but the baseline is ${h.m(r.baseline)}, so a gift of about ${h.pc(r.baseline * I.charityTest / 750000, 1)} of the estate is already enough. The residence band, by contrast, is not deducted.` },
-      { q: 'Does a gift of 9.9 % to charity still lower the rate a little?', a: `No. The test is all or nothing: at ${h.pc(I.charityTest)} of the baseline or more, the whole taxable estate in that component is charged at ${h.pc(I.charityRate)}; a pound short of it, the full ${h.pc(I.rate)} applies. The gift itself is still exempt either way, so a smaller legacy reduces the tax on its own value but not the rate.` },
+      { q: 'Is the 10% for the charity rate measured on the whole estate?', a: `No, it is measured on the baseline amount, which is smaller than the estate because the unused nil-rate band of ${h.m(I.nrb)} comes off first. In HMRC's example the estate is ${h.m(750000)} but the baseline is ${h.m(r.baseline)}, so a gift of about ${h.pc(r.baseline * I.charityTest / 750000, 1)} of the estate is already enough. The residence band, by contrast, is not deducted.` },
+      { q: 'Does a gift of 9.9% to charity still lower the rate a little?', a: `No. The test is all or nothing: at ${h.pc(I.charityTest)} of the baseline or more, the whole taxable estate in that component is charged at ${h.pc(I.charityRate)}; a pound short of it, the full ${h.pc(I.rate)} applies. The gift itself is still exempt either way, so a smaller legacy reduces the tax on its own value but not the rate.` },
       { q: 'Can I name a charity as beneficiary of my pension to reach the reduced rate?', a: `A pension nominated to a charity is exempt under the extension of section 23 made by section 69 of the Finance Act 2026, and HMRC's technical note says a charity lump sum death benefit counts towards the ${h.pc(I.charityTest)} test, even where the member died at 75 or over. Whether a scheme accepts a charity nomination is a matter for its own rules.` },
       { q: 'If my estate is below the nil-rate band, does leaving money to charity change anything?', a: `Not for inheritance tax. With no nil-rate band used up there is nothing taxable, the baseline is nil and no rate applies, so a legacy to charity is simply a legacy. The question only arises once the estate, including any pension from ${h.D.from}, is larger than the nil-rate band it has left.` },
       { q: 'Do heirs ever end up with more money because of a charity legacy?', a: `On the engine's figures, never more than with no legacy at all. In HMRC's example the heirs give up ${h.m(r.charity - (ihtm(h, 0).iht - r.iht))} so that the charity receives ${h.m(r.charity)}: the lower rate pays for most of the gift but not all of it. Where the reduced rate does help heirs is against a slightly smaller legacy that misses the test.` },

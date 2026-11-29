@@ -58,7 +58,7 @@ const goneDouble = I.taperThreshold + 2 * I.rnrb * I.taperDivisor;
 
 const faqs = [
   { q: 'How much inheritance tax will my family pay on my pension after April 2027?', a: `Enter the home, the savings and the pension in the calculator above. From ${h.D.from} the pension is added to the estate, the nil-rate band of ${m(I.nrb)} and, when a home goes to children or grandchildren, up to ${m(I.rnrb)} of residence band come off, and the rest is taxed at ${pc(I.rate)}. The pension carries its share of that tax, worked out at the estate's average rate.` },
-  { q: 'Is it true that inherited pensions can be taxed at 67 %?', a: `Yes, when the member died at ${N.deathAgeIncomeTax} or over and the heir pays the additional rate. Inheritance tax takes ${pc(I.rate)} first; the heir then pays income tax only on what is left, because the Finance Act 2026 deducts the inheritance tax borne. That gives ${pc(top)}. A higher rate taxpayer loses ${pc(E.combinedRate(I.rate, ruk[1].rate))}, a basic rate taxpayer ${pc(E.combinedRate(I.rate, ruk[0].rate))}.` },
+  { q: 'Is it true that inherited pensions can be taxed at 67%?', a: `Yes, when the member died at ${N.deathAgeIncomeTax} or over and the heir pays the additional rate. Inheritance tax takes ${pc(I.rate)} first; the heir then pays income tax only on what is left, because the Finance Act 2026 deducts the inheritance tax borne. That gives ${pc(top)}. A higher rate taxpayer loses ${pc(E.combinedRate(I.rate, ruk[1].rate))}, a basic rate taxpayer ${pc(E.combinedRate(I.rate, ruk[0].rate))}.` },
   { q: 'Until when is the inheritance tax threshold frozen?', a: `Until ${h.D.freeze}, the end of the ${I.frozenUntilTaxYear} tax year. Section 72 of the Finance Act 2026 extended the freeze by one more year, so the ${m(I.nrb)} nil-rate band and the ${m(I.rnrb)} residence band stay where they are for every death up to that date. Pages giving 2028 or 2030 as the end of the freeze were written before the Act.` },
   { q: 'Does a pension left to my wife or husband pay inheritance tax from 2027?', a: `No. Section 69 of the Finance Act 2026 extends the spouse and civil partner exemption to pension benefits, so a pot that passes to a surviving spouse is free of inheritance tax at the first death. The pot then sits in the survivor's estate, and it is at the second death that the new rules usually bite, with both sets of bands available.` },
   { q: 'Who pays the inheritance tax on a pension, the executors or the pension scheme?', a: `The personal representatives report it and are liable for it, together with the beneficiary who receives the pension. The scheme's trustees are not liable. The representatives can tell the scheme to hold back half of each payment for up to ${N.withholdMonths} months after the end of the month of death, and they or a beneficiary can ask the scheme to pay the tax directly if it is ${m(N.directPaymentMin)} or more.` },
@@ -70,15 +70,17 @@ const jsonLd = [webApplicationSchema({ name: 'Pension inheritance tax calculator
 const groups = GROUPS_ORDER.map((g) => ({ g, pages: PAGES.filter((p) => p.group === g) })).filter((x) => x.pages.length);
 ---
 <PageLayout title="Pension IHT 2027: Inheritance Tax on Pensions Calculator" description="Pension IHT from April 2027: inheritance tax on an estate with its pension under the Finance Act 2026, the heirs' income tax after 75 and what each heir keeps." lang={lang} jsonLd={jsonLd} faqs={faqs}>
+  <Fragment slot="bandeau">
   <header class="mb-3">
     <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Pension inheritance tax from April 2027: what your heirs will keep</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg">Your home, your savings and your pension, your family, your age at death. Both taxes are worked out under the law as passed, for a death before and after the change.</p>
   </header>
   <div data-outil class="mb-4"><Tool tool={{ kind: 'iht' }} primary={true} /></div>
+  </Fragment>
   <p class="mb-8 text-sm text-navy-600">Rules read on legislation.gov.uk and GOV.UK, updated <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, 'en-GB')}</time> · {AUTHOR_NAME} · <a href={route('method', lang)} class="underline hover:text-navy-900">How the tax is worked out</a> · <a href={route('about', lang)} class="underline hover:text-navy-900">Who publishes this site</a></p>
 
   <div class="prose prose-slate max-w-none">
-    <p>This site does better than the first Google result because it puts the pension into the estate exactly as the Finance Act 2026 does for deaths from {h.D.from}, with the bands frozen until {h.D.freeze}, and then works out, with no form to fill in, both the inheritance tax and the income tax each heir pays on the pension (section 567B), by their tax band and by the age at death. GOV.UK's impact note explains the policy without a single calculation. The pension providers and wealth managers that rank next mostly describe the change, some still as a proposal, several with the wrong end date for the frozen thresholds, and the calculators they offer either leave the pension out of the estate or ask for a phone number before showing a result.</p>
+    <p>This site puts the pension into the estate exactly as the Finance Act 2026 does for deaths from {h.D.from}, with the bands frozen until {h.D.freeze}, and then works out, with no form to fill in, both the inheritance tax and the income tax each heir pays on the pension (section 567B), by their tax band and by the age at death. GOV.UK's impact note explains the policy without a single calculation. The pension providers and wealth managers that rank next mostly describe the change, some still as a proposal, several with the wrong end date for the frozen thresholds, and the calculators they offer either leave the pension out of the estate or ask for a phone number before showing a result.</p>
     <p>The case already loaded in the calculator is a single person with a {m(400000)} home left to two children, {m(100000)} of savings and a {m(300000)} pension, who dies at 78. On a death before the change the estate pays {m(def.before.iht)}; from {h.D.from} it pays {m(def.after.iht)}, of which {m(def.after.ihtOnPension)} falls on the pension. Each child, earning {m(45000)} a year, then pays {m(def.heirsAfter.incomeTaxShare)} of income tax on their share of the pot if they draw it in one tax year, and keeps {m(def.heirsAfter.total)} in all, against {m(def.heirsBefore.total)} under the old rules. Change any field and every line moves.</p>
   </div>
 
@@ -129,7 +131,7 @@ const groups = GROUPS_ORDER.map((g) => ({ g, pages: PAGES.filter((p) => p.group 
 
   <section class="not-prose my-10" aria-labelledby="ladder-title">
     <h2 id="ladder-title" class="text-2xl font-bold text-navy-900">What is left of £1 of pension when the member died at {N.deathAgeIncomeTax} or over</h2>
-    <p class="mt-2 max-w-3xl text-navy-700">Inheritance tax at {pc(I.rate)} comes first, then the heir's income tax on what remains: the Finance Act 2026 deducts the inheritance tax already borne from the taxable pension (ITEPA 2003 section 567B). The bar is the combined loss; the figure on the right is what the heir keeps.</p>
+    <p class="mt-2 text-navy-700">Inheritance tax at {pc(I.rate)} comes first, then the heir's income tax on what remains: the Finance Act 2026 deducts the inheritance tax already borne from the taxable pension (ITEPA 2003 section 567B). The bar is the combined loss; the figure on the right is what the heir keeps.</p>
     <dl class="mt-5 space-y-2">
       {ladder.map((x) => (
         <div class="grid grid-cols-[minmax(8rem,13rem)_minmax(0,1fr)_5.5rem] items-center gap-3 text-sm">
@@ -142,7 +144,7 @@ const groups = GROUPS_ORDER.map((g) => ({ g, pages: PAGES.filter((p) => p.group 
   </section>
 
   <div class="prose prose-slate max-w-none">
-    <p>The often quoted "up to 67 %" is the additional rate case: {pc(I.rate)} plus {pc(ruk[2].rate)} of the remaining {pc(1 - I.rate)}, which is {pc(top)}. It is not the ceiling. An heir in Scotland on the top rate loses {pc(E.combinedRate(I.rate, sco[5].rate), 1)}. An heir whose income, once the pension is added, lands between {m(IT.paTaperFrom)} and the point where the Personal Allowance disappears pays an effective {pc(zone)} on that slice, because £1 of allowance goes for every £2 of income, and the slice loses {pc(E.combinedRate(I.rate, zone))}. Drawing the pension over several tax years can keep an heir out of that zone, which is why the calculator lets you spread the drawing; the <Fragment set:html={h.a('inheritance-tax-on-pensions-after-75', 'page on pensions after 75')} /> has the detail.</p>
+    <p>The often quoted "up to 67%" is the additional rate case: {pc(I.rate)} plus {pc(ruk[2].rate)} of the remaining {pc(1 - I.rate)}, which is {pc(top)}. It is not the ceiling. An heir in Scotland on the top rate loses {pc(E.combinedRate(I.rate, sco[5].rate), 1)}. An heir whose income, once the pension is added, lands between {m(IT.paTaperFrom)} and the point where the Personal Allowance disappears pays an effective {pc(zone)} on that slice, because £1 of allowance goes for every £2 of income, and the slice loses {pc(E.combinedRate(I.rate, zone))}. Drawing the pension over several tax years can keep an heir out of that zone, which is why the calculator lets you spread the drawing; the <Fragment set:html={h.a('inheritance-tax-on-pensions-after-75', 'page on pensions after 75')} /> has the detail.</p>
 
     <h2>The birthday that changes the income tax</h2>
     <p>Age at death has no effect on inheritance tax. It has a large effect on the income tax that follows. When the member dies before {N.deathAgeIncomeTax}, a lump sum paid to the heirs is free of income tax up to the member's lump sum and death benefit allowance of {m(N.lsdba)}, tested after the inheritance tax, and a beneficiary drawdown fund pays out tax free. When the member dies at {N.deathAgeIncomeTax} or later, every payment is taxed as the heir's income.</p>
@@ -151,7 +153,7 @@ const groups = GROUPS_ORDER.map((g) => ({ g, pages: PAGES.filter((p) => p.group 
 
   <section class="not-prose my-10" aria-labelledby="families-title">
     <h2 id="families-title" class="text-2xl font-bold text-navy-900">Four families, before and after the change</h2>
-    <p class="mt-2 max-w-3xl text-navy-700">Each line is computed by the same engine as the calculator, with the heirs drawing the pension in one tax year.</p>
+    <p class="mt-2 text-navy-700">Each line is computed by the same engine as the calculator, with the heirs drawing the pension in one tax year.</p>
     <div class="mt-5 grid gap-4 md:grid-cols-2">
       {fam.map((f) => (
         <article class="rounded-lg border border-navy-200 p-5">

@@ -22,7 +22,7 @@ const SPECS: Record<string, MiniSpec> = {
     title: `Your inheritance tax threshold, ${P.taxYear}`, cta: 'Full estate with pension and heirs', ctaPage: 'home',
     inputs: [money('estate', 'Estate after debts', 650000, 'Home, savings, and pensions from April 2027'), money('home', 'of which your home', 350000), { id: 'status', label: 'Situation', def: 0, options: STATUS }, { id: 'desc', label: 'Home to children or grandchildren', def: 1, options: YESNO }],
     run: (v) => { const r = E.estate({ home: Math.min(v.home, v.estate), savings: Math.max(0, v.estate - v.home), pension: 0, status: st(v.status), transferNrb: 1, transferRnrb: 1, homeToDescendants: v.desc === 1 }, 'after');
-      return { head: ['Tax-free threshold', m(r.nrb + r.rnrb)], rows: [['Nil-rate band', m(r.nrb)], ['Residence nil-rate band', m(r.rnrb)], ['Inheritance tax at 40 %', m(r.iht)]], note: r.rnrbTaper > 0 ? `The residence band is cut by ${m(r.rnrbTaper)} because the estate is above £2 million.` : undefined }; },
+      return { head: ['Tax-free threshold', m(r.nrb + r.rnrb)], rows: [['Nil-rate band', m(r.nrb)], ['Residence nil-rate band', m(r.rnrb)], ['Inheritance tax at 40%', m(r.iht)]], note: r.rnrbTaper > 0 ? `The residence band is cut by ${m(r.rnrbTaper)} because the estate is above £2 million.` : undefined }; },
   },
   rnrb: {
     title: 'Residence nil-rate band of an estate', cta: 'Work out the whole estate', ctaPage: 'home',
@@ -46,7 +46,7 @@ const SPECS: Record<string, MiniSpec> = {
   },
   after75: {
     title: 'Inheritance tax, then income tax: the combined rate', cta: 'Run the whole estate', ctaPage: 'home',
-    inputs: [money('share', 'Pension you inherit', 100000), money('inc', 'Your own income a year', 50000), { id: 'iht', label: 'Inheritance tax on it', def: 40, unit: '%', max: 40, decimals: 1, help: '40 % above the bands, 0 within them' }, { id: 'years', label: 'Drawn over', def: 1, unit: 'yrs', max: 40 }, { id: 'sc', label: 'Income tax', def: 0, options: REGION }],
+    inputs: [money('share', 'Pension you inherit', 100000), money('inc', 'Your own income a year', 50000), { id: 'iht', label: 'Inheritance tax on it', def: 40, unit: '%', max: 40, decimals: 1, help: '40% above the bands, 0 within them' }, { id: 'years', label: 'Drawn over', def: 1, unit: 'yrs', max: 40 }, { id: 'sc', label: 'Income tax', def: 0, options: REGION }],
     run: (v) => { const iht = v.share * v.iht / 100; const it = E.extraTax(v.share - iht, v.inc, v.years, reg(v.sc));
       return { head: ['You keep', m(v.share - iht - it)], rows: [['Inheritance tax', m(iht)], ['Income tax on the rest', m(it)], ['Combined tax rate', pc(v.share > 0 ? (iht + it) / v.share : 0)], ['Your marginal rate now', pc(E.marginalRate(v.inc, reg(v.sc)))]], note: 'Income tax is charged on the pension after the inheritance tax borne on it (ITEPA s.567B).' }; },
   },
@@ -76,7 +76,7 @@ const SPECS: Record<string, MiniSpec> = {
   db: {
     title: 'Defined benefit scheme on death', cta: 'Whole estate', ctaPage: 'home',
     inputs: [money('lump', 'Lump sum paid on death', 60000, 'Guarantee or refund of contributions'), money('dep', 'Spouse’s or child’s pension a year', 12000)],
-    run: (v) => ({ head: ['In the estate', m(v.lump)], rows: [['Dependants’ scheme pension', 'Excluded'], ['Tax if above the bands, 40 %', m(v.lump * I.rate)], ['Dependant’s pension income tax', 'Yes, as income']] }),
+    run: (v) => ({ head: ['In the estate', m(v.lump)], rows: [['Dependants’ scheme pension', 'Excluded'], ['Tax if above the bands, 40%', m(v.lump * I.rate)], ['Dependant’s pension income tax', 'Yes, as income']] }),
   },
   'pension-vs-isa': {
     title: '£ left in a pension or in an ISA, death at 75 or over', cta: 'Your full estate', ctaPage: 'home',
@@ -86,7 +86,7 @@ const SPECS: Record<string, MiniSpec> = {
   },
   annuity: {
     title: 'Annuity income from a pension pot', cta: 'What the pot means for inheritance tax', ctaPage: 'inheritance-tax-on-pensions',
-    inputs: [money('pot', 'Pension pot', 150000), { id: 'rate', label: 'Annuity rate quoted', def: 7, unit: '%', max: 30, decimals: 2, help: 'Yearly income per £100, from a quote' }, money('other', 'Other income a year', 12000, 'State Pension and the rest'), { id: 'cash', label: 'Take 25 % tax free first', def: 1, options: YESNO }],
+    inputs: [money('pot', 'Pension pot', 150000), { id: 'rate', label: 'Annuity rate quoted', def: 7, unit: '%', max: 30, decimals: 2, help: 'Yearly income per £100, from a quote' }, money('other', 'Other income a year', 12000, 'State Pension and the rest'), { id: 'cash', label: 'Take 25% tax free first', def: 1, options: YESNO }],
     run: (v) => { const a = E.annuity({ pot: v.pot, rate: v.rate / 100, other: v.other, taxFreeFirst: v.cash === 1 });
       return { head: ['Income after tax, a month', m(a.monthly)], rows: [['Tax-free cash', m(a.cash)], ['Annuity a year, before tax', m(a.income)], ['Income tax on it', m(a.tax)]], note: 'Rates differ by age, health and options: use a quote. A lifetime annuity stops at death unless it has a guarantee or a joint life.' }; },
   },
@@ -118,7 +118,7 @@ const SPECS: Record<string, MiniSpec> = {
     title: 'Regular gifts from surplus income', cta: 'Your estate with and without them', ctaPage: 'home',
     inputs: [money('month', 'Gift each month', 500), { id: 'years', label: 'For', def: 10, unit: 'yrs', max: 40 }],
     run: (v) => { const total = v.month * 12 * v.years;
-      return { head: ['Kept out of the estate', m(total)], rows: [['A year', m(v.month * 12)], ['Inheritance tax it avoids at 40 %', m(total * I.rate)]], note: 'Only if paid from income, regular, and leaving your usual standard of living intact.' }; },
+      return { head: ['Kept out of the estate', m(total)], rows: [['A year', m(v.month * 12)], ['Inheritance tax it avoids at 40%', m(total * I.rate)]], note: 'Only if paid from income, regular, and leaving your usual standard of living intact.' }; },
   },
   allowances: {
     title: 'Gifts that are exempt this tax year', cta: 'Gifts above the exemptions', ctaPage: 'seven-year-rule-inheritance-tax',
@@ -127,7 +127,7 @@ const SPECS: Record<string, MiniSpec> = {
       return { head: ['Exempt this tax year', m(annual + wed + small)], rows: [['Annual exemption', m(annual)], ['Wedding gifts to children', m(wed)], ['Small gifts', m(small)]], note: 'Small gifts cannot go to someone who also gets part of the £3,000.' }; },
   },
   charity: {
-    title: 'The 36 % rate with 10 % to charity', cta: 'Whole estate with charity', ctaPage: 'home',
+    title: 'The 36% rate with 10% to charity', cta: 'Whole estate with charity', ctaPage: 'home',
     inputs: [money('estate', 'Estate after debts', 900000), { id: 'pct', label: 'Left to charity', def: 10, unit: '%', max: 100, decimals: 1 }],
     run: (v) => { const r = E.estate({ home: 0, savings: v.estate, pension: 0, status: 'single', homeToDescendants: false, charityShare: v.pct / 100 }, 'after');
       const none = E.estate({ home: 0, savings: v.estate, pension: 0, status: 'single', homeToDescendants: false }, 'after');

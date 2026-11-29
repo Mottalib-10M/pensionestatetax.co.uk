@@ -12,8 +12,8 @@
  *   by FA 2026 s.72); RNRB tapered by £1 for every £2 of estate above £2 million, the estate taken after
  *   debts and before exemptions and reliefs; unused bands of a late spouse transferable as a percentage.
  * - Lifetime gifts within 7 years use the nil-rate band first; tax on a gift above it is reduced by taper
- *   relief (GOV.UK rates 32 %, 24 %, 16 %, 8 %).
- * - 36 % rate when charitable gifts are 10 % or more of the baseline amount (IHTM45009: estate after
+ *   relief (GOV.UK rates 32%, 24%, 16%, 8%).
+ * - 36% rate when charitable gifts are 10% or more of the baseline amount (IHTM45009: estate after
  *   exemptions, less the nil-rate band left, plus the charitable gift). One general component assumed:
  *   notional pension property belongs to the general component (HMRC technical note, 11.1).
  * - Tax is spread over the chargeable estate at the estate rate, so the pension carries its share.
@@ -161,7 +161,7 @@ export function incomeTax(income: number, region: Region = 'ruk') {
   return tax;
 }
 
-/** Marginal rate on the next pound above `income`, Personal Allowance taper included (the 60 % zone). */
+/** Marginal rate on the next pound above `income`, Personal Allowance taper included (the 60% zone). */
 export function marginalRate(income: number, region: Region = 'ruk') {
   return (incomeTax(income + 100, region) - incomeTax(income, region)) / 100;
 }
@@ -244,7 +244,7 @@ export const combinedRate = (ihtRate: number, marginal: number) => ihtRate + mar
 
 /* ------------------------------------------------------------------ lifetime pension tax */
 
-/** Taking a pot: 25 % tax free up to the lump sum allowance left, the rest taxed as income this year. */
+/** Taking a pot: 25% tax free up to the lump sum allowance left, the rest taxed as income this year. */
 export function lumpSum(o: { pot: number; allowanceUsed?: number; other: number; region?: Region; take?: number }) {
   const pot = clamp(o.pot);
   const take = clamp(o.take ?? pot, 0, pot);

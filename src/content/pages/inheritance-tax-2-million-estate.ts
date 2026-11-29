@@ -1,7 +1,7 @@
 import { definePage } from '../../lib/guide-types';
 import type { EstateInput, HeirInput } from '../../lib/engine/iht';
 
-// Calculator props converted: widowed with the default full transfer (100 %), heirs and heir income at defaults.
+// Calculator props converted: widowed with the default full transfer (100%), heirs and heir income at defaults.
 const EST: EstateInput = { home: 900000, savings: 600000, pension: 600000, status: 'widowed', transferNrb: 1, transferRnrb: 1, homeToDescendants: true, heirs: 2 };
 const HEIR: HeirInput = { age: 78, heirIncome: 45000 };
 
